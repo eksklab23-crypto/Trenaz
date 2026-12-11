@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тренировка к ПА - с решениями</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  }
+  h1 { text-align: center; color: #2c3e50; margin-bottom: 10px; }
+  .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; font-size: 14px; }
+  
+  .task {
+    background: #f8f9fa;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border-left: 5px solid #667eea;
+  }
+  .task-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #2c3e50;
+  }
+  .question {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  .question-text { font-size: 16px; flex: 1; min-width: 200px; }
+  input[type="text"] {
+    padding: 10px 14px;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 200px;
+    transition: all 0.2s;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+  }
+  input[type="text"]:disabled { opacity: 0.85; }
+  .correct { border-color: #27ae60 !important; background: #eafaf1; }
+  .incorrect { border-color: #e74c3c !important; background: #fdedec; }
+  .feedback { font-size: 13px; font-weight: bold; margin-left: 8px; }
+  .feedback.ok { color: #27ae60; }
+  .feedback.no { color: #e74c3c; }
+  
+  .solution {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 15px;
+    background: #fffbea;
+    border-left: 4px solid #f39c12;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .solution.show { display: block; animation: fadeIn 0.4s; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .solution-title {
+    font-weight: bold;
+    color: #e67e22;
+    margin-bottom: 5px;
+  }
+  .solution-step {
+    margin: 4px 0;
+    padding-left: 10px;
+  }
+  .solution-answer {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #27ae60;
+    font-size: 15px;
+  }
+  
+  .btn {
+    display: block;
+    margin: 25px auto;
+    padding: 14px 45px;
+    background: linear-gradient(135deg, #27ae60, #229954);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(39,174,96,0.4); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  
+  .result {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #fef9e7, #fdebd0);
+    border-radius: 14px;
+    margin-top: 20px;
+    display: none;
+    border: 2px solid #f39c12;
+  }
+  .result.show { display: block; }
+  .result .score { font-size: 42px; font-weight: bold; color: #e67e22; margin: 10px 0; }
+  .result .grade { font-size: 22px; }
+  
+  .hint { font-size: 13px; color: #7f8c8d; margin-top: 4px; font-style: italic; }
+  .info-box {
+    background: #eaf4fb;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    border-left: 4px solid #3498db;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📝 Тренировка к ПА</h1>
+  <p class="subtitle">Интерактивный тест с подробными решениями</p>
+
+  <div class="info-box">
+    💡 <b>Как вводить ответы:</b><br>
+    • Целые и десятичные: <code>77436</code>, <code>2.2</code> или <code>2,2</code><br>
+    • Обыкновенные дроби: <code>3/4</code>, <code>30/7</code><br>
+    • Смешанные числа: <code>1 2/3</code> (через пробел)
+  </div>
+
+  <div id="tasks"></div>
+
+  <button class="btn" id="checkBtn" onclick="checkAll()">✓ Проверить и показать решения</button>
+
+  <div class="result" id="result">
+    <div>Ваш результат:</div>
+    <div class="score" id="score">0 / 0</div>
+    <div class="grade" id="grade"></div>
+ 
